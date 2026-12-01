@@ -208,10 +208,32 @@ def resolve_dependencies(manifest: dict, packages: dict, config: dict, catalogs:
             query = urlencode({"status": "verified", "gameName": "beatsaber", "gameVersion": game, "platform": "steam"})
             catalogs[game] = fetch_json("https://beatmods.com/api/v3/mods?" + query)
         alias = config.get("dependencyAliases", {}).get(dependency, dependency)
-        matches = {entry["project"]["id"] for entry in catalogs[game]
-                   if compact(entry["project"]["name"]) in (compact(dependency), compact(alias))}
-        if len(matches) != 1:
-            raise ValueError(f"Cannot resolve dependency {dependency!r} for BS {game}; add dependencyOverrides in mods.json")
+        def matching_projects(entries):
+            return {entry["project"]["id"] for entry in entries
+                    if compact(entry["project"]["name"]) in (compact(dependency), compact(alias))}
+
+        matches = matching_projects(catalogs[game])
+        if not matches:
+            # Project identity is independent of its currently listed game compatibility.
+            if "__all__" not in catalogs:
+                query = urlencode({"status": "verified", "gameName": "beatsaber", "platform": "steam"})
+                catalogs["__all__"] = fetch_json("https://beatmods.com/api/v3/mods?" + query)
+            matches = matching_projects(catalogs["__all__"])
+            if len(matches) == 1:
+                print(f"WARNING: {manifest['id']}: dependency {dependency!r} resolved to beatmods:{next(iter(matches))} "
+                      f"from the general catalog, but is not listed for BS {game}; "
+                      "Encore may be unable to install this dependency for that game version.", flush=True)
+        if not matches:
+            # Encore treats unprefixed IDs as dependencies within this repository.
+            # Keep the requirement so its install planner can flag missing-dependency.
+            result.append(dependency)
+            print(f"WARNING: {manifest['id']}: dependency {dependency!r} was not found in BeatMods "
+                  f"or this repository for BS {game}; keeping its ID for Encore's missing-dependency warning. "
+                  "Install the dependency manually or add its package to this repository.", flush=True)
+            continue
+        if len(matches) > 1:
+            raise ValueError(f"Cannot resolve dependency {dependency!r} for BS {game}: ambiguous project IDs {sorted(matches)}; "
+                             "add dependencyAliases or dependencyOverrides in mods.json")
         result.append(f"beatmods:{matches.pop()}")
     return sorted(set(result))
 

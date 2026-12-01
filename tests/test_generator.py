@@ -104,8 +104,55 @@ class GeneratorTests(unittest.TestCase):
         catalogs = {'1.40.8': [{'project': {'id': 1, 'name': 'BSIPA'}}]}
         self.assertEqual(resolve_dependencies(MANIFEST, {}, {}, catalogs), ['beatmods:1'])
         self.assertEqual(resolve_dependencies(MANIFEST, {'BSIPA': {}}, {}, {}), ['BSIPA'])
-        with self.assertRaisesRegex(ValueError, 'Cannot resolve dependency'):
-            resolve_dependencies(MANIFEST, {}, {}, {'1.40.8': []})
+        with patch('builtins.print') as warning:
+            self.assertEqual(resolve_dependencies(MANIFEST, {}, {}, {'1.40.8': [], '__all__': []}), ['BSIPA'])
+        self.assertIn('missing-dependency', warning.call_args.args[0])
+
+    def test_unknown_dependency_is_retained_alongside_resolved_dependencies(self):
+        manifest = {**MANIFEST, 'dependsOn': {'BSIPA': '^4.3.5', 'ExternalMod': '^1.0.0', 'LocalMod': '^1.0.0'}}
+        catalogs = {'1.40.8': [{'project': {'id': 1, 'name': 'BSIPA'}}], '__all__': []}
+        with patch('builtins.print') as warning:
+            self.assertEqual(resolve_dependencies(manifest, {'LocalMod': {}}, {}, catalogs),
+                             ['ExternalMod', 'LocalMod', 'beatmods:1'])
+        warning.assert_called_once()
+        self.assertIn('ExternalMod', warning.call_args.args[0])
+
+    def test_catalog_failure_is_not_treated_as_unknown_dependency(self):
+        with patch('scripts.generate_index.fetch_json', side_effect=OSError('network unavailable')):
+            with self.assertRaisesRegex(OSError, 'network unavailable'):
+                resolve_dependencies(MANIFEST, {}, {}, {})
+
+    def test_counters_override_without_compatible_catalog_entry(self):
+        config = {'dependencyOverrides': {'Counters+': 'beatmods:37'}}
+        manifest = {**MANIFEST, 'dependsOn': {'Counters+': '^2.3.10'}}
+        with patch('scripts.generate_index.fetch_json') as fetch:
+            self.assertEqual(resolve_dependencies(manifest, {}, config, {}), ['beatmods:37'])
+        fetch.assert_not_called()
+
+    def test_resolves_counters_from_general_catalog_and_caches_lookup(self):
+        manifest = {**MANIFEST, 'dependsOn': {'Counters+': '^2.3.10'}}
+        catalogs = {'1.40.8': [], '1.44.1': []}
+        with patch('scripts.generate_index.fetch_json', return_value=[{'project': {'id': 37, 'name': 'Counters+'}}]) as fetch, \
+             patch('builtins.print') as warning:
+            self.assertEqual(resolve_dependencies(manifest, {}, {}, catalogs), ['beatmods:37'])
+            self.assertEqual(resolve_dependencies({**manifest, 'gameVersion': '1.44.1'}, {}, {}, catalogs), ['beatmods:37'])
+        fetch.assert_called_once()
+        self.assertNotIn('gameVersion=', fetch.call_args.args[0])
+        self.assertIn('not listed for BS 1.40.8', warning.call_args_list[0].args[0])
+
+    def test_ambiguous_dependency_fails_without_guessing(self):
+        entries = [{'project': {'id': 1, 'name': 'BSIPA'}}, {'project': {'id': 2, 'name': 'BSIPA'}}]
+        for catalogs in ({'1.40.8': entries}, {'1.40.8': [], '__all__': entries}):
+            with self.subTest(catalogs=catalogs), patch('scripts.generate_index.fetch_json') as fetch:
+                with self.assertRaisesRegex(ValueError, 'ambiguous project IDs'):
+                    resolve_dependencies(MANIFEST, {}, {}, catalogs)
+                fetch.assert_not_called()
+
+    def test_alias_resolves_from_general_catalog(self):
+        manifest = {**MANIFEST, 'dependsOn': {'BeatSaberMarkupLanguage': '^1.12.0'}}
+        catalogs = {'1.40.8': [], '__all__': [{'project': {'id': 96, 'name': 'BSML'}}]}
+        with patch('builtins.print'):
+            self.assertEqual(resolve_dependencies(manifest, {}, {'dependencyAliases': {'BeatSaberMarkupLanguage': 'BSML'}}, catalogs), ['beatmods:96'])
 
     def test_two_mods_require_explicit_selection(self):
         other = {**MANIFEST, 'id': 'Other'}
