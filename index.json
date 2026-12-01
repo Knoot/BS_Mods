@@ -17,6 +17,98 @@
       "issuesUrl": "https://github.com/Knoot/BeatInsight/issues",
       "versions": [
         {
+          "version": "0.3.0",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/BeatInsight/releases/download/0.3.0/BeatInsight-0.3.0-1.40.8.zip",
+          "fileSizeBytes": 214460,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "996f781704747397cc59e44a3c56aa12745b2cddf990b3a04eef65aac3b9f0c0"
+          },
+          "files": [
+            {
+              "path": "Libs/BeatInsight.Core.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "c5635d1c3af4b96729b58ddfa8339b1958e15b807319a2f05f41c678d9a894f4"
+              }
+            },
+            {
+              "path": "Libs/BeatInsight.Formats.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "bfb394df88b235bc1b7847ab38548356fff4415a45f196cb246de20ca7bea51b"
+              }
+            },
+            {
+              "path": "Libs/BeatInsight.WallAlert.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "3e1b66be7cdf669c2a62d3b15ec174208460bdfec2a2a609cb9d254a17562f5e"
+              }
+            },
+            {
+              "path": "Plugins/BeatInsight.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "b8e514c423108f2f5382db8eccec7d7eb3eb445e5fc72e40ad69e8300592f329"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:96"
+          ]
+        },
+        {
+          "version": "0.3.0",
+          "gameVersions": [
+            "1.44.1"
+          ],
+          "downloadUrl": "https://github.com/Knoot/BeatInsight/releases/download/0.3.0/BeatInsight-0.3.0-1.44.1.zip",
+          "fileSizeBytes": 214905,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "fedf74e2e34100f230ee43881682d38359a784fe2ed37ba05f9f3f7d3f665178"
+          },
+          "files": [
+            {
+              "path": "Libs/BeatInsight.Core.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "feed17bdf7835aea3fe80c4882fe52a3a3d87e29a4f87f00877eecd3c0f024c2"
+              }
+            },
+            {
+              "path": "Libs/BeatInsight.Formats.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "df98e3ededcad9fae8837494f1a0619ddafebca338539cbc03b0f0b1d49ee974"
+              }
+            },
+            {
+              "path": "Libs/BeatInsight.WallAlert.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "3b3b14954599346006d58664b7de149212d08cc69cdfc92870487c423c84ad83"
+              }
+            },
+            {
+              "path": "Plugins/BeatInsight.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "973b18ad1361d43d6a8473ee8fea1b1e784726bccdfce5b8b3abf484f45af395"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:96"
+          ]
+        },
+        {
           "version": "0.2.0",
           "gameVersions": [
             "1.40.8"
@@ -341,6 +433,32 @@
       "issuesUrl": "https://github.com/Knoot/BSLMyVotes/issues",
       "versions": [
         {
+          "version": "1.0.1",
+          "gameVersions": [
+            "1.44.1"
+          ],
+          "downloadUrl": "https://github.com/Knoot/BSLMyVotes/releases/download/1.0.1/BSLMyVotes-1.0.1-1.44.1.zip",
+          "fileSizeBytes": 10281,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "d51538ea67c4f3e96b8626e329191619ec94fcc4dfac4181fd37b8e6a3f1ec41"
+          },
+          "files": [
+            {
+              "path": "Plugins/BSLMyVotes.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "f2674495f6aa20d332a1757b622883a45aecec72cf1f2230cb4054f6260d94e4"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:226",
+            "beatmods:58"
+          ]
+        },
+        {
           "version": "1.0.0",
           "gameVersions": [
             "1.40.8"
@@ -373,11 +491,40 @@
       "name": "PPPredictor",
       "summary": "",
       "description": "",
-      "author": "No.1 N[][]b",
+      "author": "Knoot",
       "category": "leaderboards",
       "sourceUrl": "https://github.com/Knoot/PPPredictor",
       "issuesUrl": "https://github.com/Knoot/PPPredictor/issues",
       "versions": [
+        {
+          "version": "1.4.4",
+          "gameVersions": [
+            "1.44.1"
+          ],
+          "downloadUrl": "https://github.com/Knoot/PPPredictor/releases/download/1.4.4/PPPredictor-1.4.4-1.44.1.zip",
+          "fileSizeBytes": 218492,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "34dd2fa0466db4d160b57830ba2b56a0436529e25cc4ab38411a0f14765e8755"
+          },
+          "files": [
+            {
+              "path": "Plugins/PPPredictor.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "960df735e631bf262ab0412f967c662a845d9a4c23ae44dc93cb1790dfd2b33a"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:130",
+            "beatmods:155",
+            "beatmods:192",
+            "beatmods:58",
+            "beatmods:96"
+          ]
+        },
         {
           "version": "1.4.3",
           "gameVersions": [
@@ -545,6 +692,72 @@
       "sourceUrl": "https://github.com/Knoot/BSOverlayProxy",
       "issuesUrl": "https://github.com/Knoot/BSOverlayProxy/issues",
       "versions": [
+        {
+          "version": "0.2.0",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/BSOverlayProxy/releases/download/0.2.0/BSOverlayProxy-0.2.0-1.40.8.zip",
+          "fileSizeBytes": 25721,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "3d3f1e6bd07abbad2eba613044a2adf0617a2c0d0a6dc799864156d36193bfa1"
+          },
+          "files": [
+            {
+              "path": "Plugins/BSOverlayProxy.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "0e39ea2e0ce7bc128dbf3f382cad95da5b6d17992502f72d70f72c23ab189f31"
+              }
+            },
+            {
+              "path": "Plugins/BSOverlayProxy.pdb",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "1d7c62c87104375b3e3ae8db77d4c860d7708679e3d0c8c02203d3884355726f"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:155",
+            "beatmods:96"
+          ]
+        },
+        {
+          "version": "0.2.0",
+          "gameVersions": [
+            "1.44.1"
+          ],
+          "downloadUrl": "https://github.com/Knoot/BSOverlayProxy/releases/download/0.2.0/BSOverlayProxy-0.2.0-1.44.1.zip",
+          "fileSizeBytes": 25650,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "4941c3cd087c3302da8074cd5d7b5fcad1b66bf86a55226c1651cdfa8761ad9b"
+          },
+          "files": [
+            {
+              "path": "Plugins/BSOverlayProxy.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "0d3428ada5469558c588bffaa4c81805358b0df4e57d976294939a9aa50ca5a3"
+              }
+            },
+            {
+              "path": "Plugins/BSOverlayProxy.pdb",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "c868cff19812d5ad787c323137134048380549a531bab6d6673c6865104fae27"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:155",
+            "beatmods:96"
+          ]
+        },
         {
           "version": "1.0.0",
           "gameVersions": [
