@@ -19,7 +19,11 @@
     { "repo": "Knoot/PPPredictor", "category": "leaderboards", "excludeTags": ["1.3.0"] },
     { "repo": "Knoot/PlayFirstSubmitLater", "category": "leaderboards" },
     { "repo": "Knoot/BSOverlayProxy", "category": "streamtools" },
-    { "repo": "Knoot/BS-AutoRestart", "category": "practice" }
+    { "repo": "Knoot/BS-AutoRestart", "category": "practice" },
+    {
+      "repo": "Knoot/BeatOrbit",
+      "category": "ui"
+    }
   ],
   "dependencyAliases": {
     "BSIPA": "BSIPA",
