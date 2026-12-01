@@ -23,6 +23,7 @@ encore://add-source?url=https://raw.githubusercontent.com/Knoot/BS_Mods/main/ind
 | [PlayFirstSubmitLater](https://github.com/Knoot/PlayFirstSubmitLater) | 1.40.8 |
 | [BS Overlay Proxy](https://github.com/Knoot/BSOverlayProxy) | 1.40.8, 1.44.1 |
 | [Auto Restart](https://github.com/Knoot/BS-AutoRestart) | 1.40.8 |
+| [Beat Orbit](https://github.com/Knoot/BeatOrbit) | 1.44.1 |
 
 SmartSongSuggest downloads its datasets on startup with the default settings.
 For an offline setup, extract the `UserData` folder from its
