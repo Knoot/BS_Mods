@@ -17,6 +17,98 @@
       "issuesUrl": "https://github.com/Knoot/BeatInsight/issues",
       "versions": [
         {
+          "version": "0.4.0",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/BeatInsight/releases/download/0.4.0/BeatInsight-0.4.0-1.40.8.zip",
+          "fileSizeBytes": 222590,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "86fbe9885cff3f02487999d945e792e9ed9e2fb8859e1b22142bb41036ea84fc"
+          },
+          "files": [
+            {
+              "path": "Libs/BeatInsight.Core.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "105cc67451db47419eccc36fd0ff6da0775a76fa18d52420dcc9482d120ce466"
+              }
+            },
+            {
+              "path": "Libs/BeatInsight.Formats.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "65c1265901264bdea7e377909e84028f3e431b980dfcd20ffe47b5a9aa25747f"
+              }
+            },
+            {
+              "path": "Libs/BeatInsight.WallAlert.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "b7fe1422e7cb954b4302bb019cc6f9f67c33a0be387574fe301c0f56a433d71b"
+              }
+            },
+            {
+              "path": "Plugins/BeatInsight.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "b3575e09c5912061a371cb8811e40ef73faf00a25bf91c33f33b0b0a15a17509"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:96"
+          ]
+        },
+        {
+          "version": "0.4.0",
+          "gameVersions": [
+            "1.44.1"
+          ],
+          "downloadUrl": "https://github.com/Knoot/BeatInsight/releases/download/0.4.0/BeatInsight-0.4.0-1.44.1.zip",
+          "fileSizeBytes": 223043,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "d78c39d995952e1999f8965dadac95298a49d4faa0e931659ed558711f75062b"
+          },
+          "files": [
+            {
+              "path": "Libs/BeatInsight.Core.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "0f9250c7c96a7e2cea4594c269b26930c7ff77e74eebb76632cb67de9f691902"
+              }
+            },
+            {
+              "path": "Libs/BeatInsight.Formats.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "f44c6dbccd06ac8acd94cf6ec0f1490dde17e5f7515281afffb589d568d58cbe"
+              }
+            },
+            {
+              "path": "Libs/BeatInsight.WallAlert.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "1cdca995bb9067670cf482d05126a083b4dbfb98294b6265fa55edd5c160b92c"
+              }
+            },
+            {
+              "path": "Plugins/BeatInsight.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "d1e305212ace4ecb1aeb15340a65d6da53948f8e8868e4e847c924e7cd532004"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:96"
+          ]
+        },
+        {
           "version": "0.3.2",
           "gameVersions": [
             "1.40.8"
@@ -1025,6 +1117,60 @@
       "sourceUrl": "https://github.com/Knoot/BeatOrbit",
       "issuesUrl": "https://github.com/Knoot/BeatOrbit/issues",
       "versions": [
+        {
+          "version": "0.10.0",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/BeatOrbit/releases/download/0.10.0/BeatOrbit-0.10.0-1.40.8.zip",
+          "fileSizeBytes": 23058,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "ad750a643f220a99ed067dbb41c35298a00fdc3eaee04c7564101744df2cc30f"
+          },
+          "files": [
+            {
+              "path": "Plugins/BeatOrbit.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "8ef73bb5b063a090a46a6e4ce5033ec41091fbf85d3626defeacc7b8a6466c80"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:130",
+            "beatmods:37",
+            "beatmods:96"
+          ]
+        },
+        {
+          "version": "0.10.0",
+          "gameVersions": [
+            "1.44.1"
+          ],
+          "downloadUrl": "https://github.com/Knoot/BeatOrbit/releases/download/0.10.0/BeatOrbit-0.10.0-1.44.1.zip",
+          "fileSizeBytes": 23081,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "8404f9e2c17e13cc6753324cbcc6755ab00b11e036357472d0f23e140f3fb7c4"
+          },
+          "files": [
+            {
+              "path": "Plugins/BeatOrbit.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "d896a7512c161cc400385a5f2d34a430fcec67935a9baa38baaa9eb7ac8c0b65"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:130",
+            "beatmods:37",
+            "beatmods:96"
+          ]
+        },
         {
           "version": "0.3.0",
           "gameVersions": [
