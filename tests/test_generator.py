@@ -87,6 +87,19 @@ class GeneratorTests(unittest.TestCase):
         _, files = inspect_zip(data, ignore_prefixes=('UserData/Example/',))
         self.assertEqual([f['path'] for f in files], ['Plugins/Example.dll'])
 
+    def test_windows_zip_directories_on_linux(self):
+        # Linux preserves backslashes in ZIP names and is_dir recognizes only '/'.
+        with patch.object(zipfile.os, 'sep', '/'), \
+             patch.object(zipfile.ZipInfo, 'is_dir', lambda entry: entry.filename.endswith('/')):
+            data = archive([
+                ('Plugins\\', b''),
+                ('Plugins\\Example.dll', assembly(MANIFEST)),
+                ('UserData\\Example\\BeatLeaderData\\', b''),
+                ('UserData\\Example\\BeatLeaderData\\data.json', b'{}'),
+            ])
+            _, files = inspect_zip(data, ignore_prefixes=('UserData/Example/',))
+        self.assertEqual([f['path'] for f in files], ['Plugins/Example.dll'])
+
     def test_dependency_resolution_and_unknown_dependency(self):
         catalogs = {'1.40.8': [{'project': {'id': 1, 'name': 'BSIPA'}}]}
         self.assertEqual(resolve_dependencies(MANIFEST, {}, {}, catalogs), ['beatmods:1'])

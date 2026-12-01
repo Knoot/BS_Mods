@@ -120,9 +120,10 @@ def inspect_zip(data: bytes, expected_id: str | None = None, ignore_prefixes: tu
         if sum(entry.file_size for entry in entries) > MAX_DOWNLOAD:
             raise ValueError("Unpacked archive exceeds 128 MiB")
         for entry in entries:
-            if entry.is_dir():
-                continue
             path = entry.filename.replace("\\", "/")
+            # Windows ZIPs can end directory names with '\\'; Linux is_dir misses them.
+            if path.endswith("/"):
+                continue
             parts = path.split("/")
             if any(part in ("", ".", "..") or ":" in part for part in parts) or PurePosixPath(path).is_absolute():
                 raise ValueError(f"Unsafe archive path: {path}")
