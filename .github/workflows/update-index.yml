@@ -1,0 +1,50 @@
+name: Update Encore index
+
+on:
+  push:
+    branches: [main]
+    paths: [mods.json, 'scripts/**', 'tests/**', '.github/workflows/update-index.yml']
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [mod-released]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: encore-index
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache@v4
+        with:
+          path: .cache/assets
+          key: encore-assets-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: encore-assets-
+      - name: Test generator
+        run: python -m unittest discover -s tests -v
+      - name: Build index from releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/generate_index.py
+      - name: Commit changed index
+        run: |
+          if git ls-files --error-unmatch index.json >/dev/null 2>&1 && git diff --quiet -- index.json; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Update Encore mod index from GitHub releases'
+          git push

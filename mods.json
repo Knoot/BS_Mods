@@ -1,0 +1,28 @@
+{
+  "repository": {
+    "schemaVersion": 1,
+    "id": "knoot",
+    "name": "Knoot's mods",
+    "owner": "Knoot",
+    "contactUrl": "https://github.com/Knoot/BS_Mods/issues",
+    "infoUrl": "https://github.com/Knoot/BS_Mods"
+  },
+  "mods": [
+    { "repo": "Knoot/BeatInsight", "category": "practice", "includePrereleases": true },
+    {
+      "repo": "Knoot/SmartSongSuggest",
+      "category": "leaderboards",
+      "ignorePrefixes": ["UserData/SmartSongSuggest/"],
+      "installationNote": "Encore installs Plugins and Libs only. Bundled UserData datasets are not installed; SmartSongSuggest downloads data on startup. For offline setup, extract UserData from the release ZIP manually."
+    },
+    { "repo": "Knoot/BSLMyVotes", "category": "ui" },
+    { "repo": "Knoot/PPPredictor", "category": "leaderboards", "excludeTags": ["1.3.0"] },
+    { "repo": "Knoot/PlayFirstSubmitLater", "category": "leaderboards" },
+    { "repo": "Knoot/BSOverlayProxy", "category": "streamtools" },
+    { "repo": "Knoot/BS-AutoRestart", "category": "practice" }
+  ],
+  "dependencyAliases": {
+    "BSIPA": "BSIPA",
+    "BeatSaberMarkupLanguage": "BSML"
+  }
+}

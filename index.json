@@ -1,0 +1,622 @@
+{
+  "schemaVersion": 1,
+  "id": "knoot",
+  "name": "Knoot's mods",
+  "owner": "Knoot",
+  "contactUrl": "https://github.com/Knoot/BS_Mods/issues",
+  "infoUrl": "https://github.com/Knoot/BS_Mods",
+  "packages": [
+    {
+      "id": "BeatInsight",
+      "name": "BeatInsight",
+      "summary": "Map statistics, first notes and song density with play history markers.",
+      "description": "Map statistics, first notes and song density with play history markers.",
+      "author": "arevu",
+      "category": "practice",
+      "sourceUrl": "https://github.com/Knoot/BeatInsight",
+      "issuesUrl": "https://github.com/Knoot/BeatInsight/issues",
+      "versions": [
+        {
+          "version": "0.2.0",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/BeatInsight/releases/download/0.2.0/BeatInsight-1.40.8.zip",
+          "fileSizeBytes": 180701,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "0a2e7aa123c740cb74516424258143b6876ba5d56ec678151f23e919d4f6bcfa"
+          },
+          "files": [
+            {
+              "path": "Libs/BeatInsight.Core.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "e2d832963be619cd21dfbe975c1b885d4d8338d11e5c7d2bcf891d211978b759"
+              }
+            },
+            {
+              "path": "Libs/BeatInsight.Formats.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "4dd9b8c29409460fcbf066be702dad478d5c9d1a387f57c91cca197e31d8015d"
+              }
+            },
+            {
+              "path": "Libs/BeatInsight.WallAlert.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "1bc77b386950faccb2b78c0744ec51d9f2ed72b11522aa92346de18c9dd12a00"
+              }
+            },
+            {
+              "path": "Plugins/BeatInsight.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "b22ea1cf12d710a6f4ccb3c20f5e811aa19a68897221fbf0a763c9caba6f6a47"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:96"
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/BeatInsight/releases/download/0.1.0/BeatInsight-1.40.8.zip",
+          "fileSizeBytes": 76521,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "adf1024db13e6fa2812146cba0653ca55f05b3ae4e8b22b8d5280c805d0bd8e0"
+          },
+          "files": [
+            {
+              "path": "Libs/BeatInsight.Core.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "93db092cc2b0370b55e0a4ba9558fbe97d8640d20efb92a80c29974a276a7943"
+              }
+            },
+            {
+              "path": "Libs/BeatInsight.Formats.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "7c0b57c442eb8e47fe80ea2669f1afbc3daa9838fb385d783f7c65c6feed0062"
+              }
+            },
+            {
+              "path": "Libs/BeatInsight.WallAlert.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "8feea29fe6a79adc0d12221984f0e38bf3add92da9a4a48bb50b00d1e56e605c"
+              }
+            },
+            {
+              "path": "Plugins/BeatInsight.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "b5679c9b825fa7cecb8aea7d81dd14a5249fb674cc424c40eea36226089856d7"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:96"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SmartSongSuggest",
+      "name": "SmartSongSuggest",
+      "summary": "Can make and update a playlist with ranked song suggestions, based on played and liked songs. Option to ban songs temporary or permanent. Can also make a playlist based on oldest ranked scores.",
+      "description": "Can make and update a playlist with ranked song suggestions, based on played and liked songs. Option to ban songs temporary or permanent. Can also make a playlist based on oldest ranked scores.\n\nEncore installs Plugins and Libs only. Bundled UserData datasets are not installed; SmartSongSuggest downloads data on startup. For offline setup, extract UserData from the release ZIP manually.",
+      "author": "HypersonicSharkz & Taoh",
+      "category": "leaderboards",
+      "sourceUrl": "https://github.com/Knoot/SmartSongSuggest",
+      "issuesUrl": "https://github.com/Knoot/SmartSongSuggest/issues",
+      "versions": [
+        {
+          "version": "5.2.0",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/SmartSongSuggest/releases/download/v5.2/SmartSongSuggest-1.40.8.zip",
+          "fileSizeBytes": 6841483,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "c55c4c4df3fb1442ecef4f123f54cee0dc3969a5d0459a287fac832779a163ca"
+          },
+          "files": [
+            {
+              "path": "Libs/SongSuggestCore.NOTICES.md",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "a46ea9460982458367c3995ad7ef5e1ed6fd4afa3d46d22e96cbf4b735521db7"
+              }
+            },
+            {
+              "path": "Libs/SongSuggestCore.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "141ffc636be3e1d2c073f673ba4487e023b55b135bc8c82816148acabd94e5fc"
+              }
+            },
+            {
+              "path": "Plugins/SmartSongSuggest.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "4090f02bf509c0284cc1b63971bb076b1b53f9e4225641ab6cd54bfd57662521"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:176",
+            "beatmods:192",
+            "beatmods:22",
+            "beatmods:58",
+            "beatmods:96"
+          ]
+        },
+        {
+          "version": "5.1.0",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/SmartSongSuggest/releases/download/v5.1/SmartSongSuggest-1.40.8.zip",
+          "fileSizeBytes": 6839872,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "c17b4ba33ad24e8236cafe7a0bd3b85e99305af1743875580d58f031878227b5"
+          },
+          "files": [
+            {
+              "path": "Libs/SongSuggestCore.NOTICES.md",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "a46ea9460982458367c3995ad7ef5e1ed6fd4afa3d46d22e96cbf4b735521db7"
+              }
+            },
+            {
+              "path": "Libs/SongSuggestCore.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "ee563c121df2e47827572c91701a78908fb88a93a2d3aaafb19cf375f82d4a96"
+              }
+            },
+            {
+              "path": "Plugins/SmartSongSuggest.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "f4fd72bcc9ee4f8ec6f001cbc5c350c950dec15b1c37a611d45d0978d3d2b5b9"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:176",
+            "beatmods:192",
+            "beatmods:22",
+            "beatmods:58",
+            "beatmods:96"
+          ]
+        },
+        {
+          "version": "5.0.0",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/SmartSongSuggest/releases/download/v5/SmartSongSuggest-1.40.8.zip",
+          "fileSizeBytes": 6604734,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "17fd15581fab913fc131469308faff4c05e6473799af56b006bbd870cca916d3"
+          },
+          "files": [
+            {
+              "path": "Libs/SongSuggestCore.NOTICES.md",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "daa466717baf79835afab02eb04c65363d3f82a795999f7df1b1f7188d12ea62"
+              }
+            },
+            {
+              "path": "Libs/SongSuggestCore.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "762e94e150a6e36b911e750c354213df63984b965dbc915ab2ac2c466aa03e8a"
+              }
+            },
+            {
+              "path": "Plugins/SmartSongSuggest.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "2370b4e97cd127ba69e1929dd01a2d225269f3dede33695a12a8e9b53122cce0"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:176",
+            "beatmods:192",
+            "beatmods:22",
+            "beatmods:58",
+            "beatmods:96"
+          ]
+        },
+        {
+          "version": "4.0.0",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/SmartSongSuggest/releases/download/v4/SmartSongSuggest-1.40.8.zip",
+          "fileSizeBytes": 6602032,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "b6858911c33f74dd8bab9a831a406869cb9752c656160b8188036dad1ea2c48d"
+          },
+          "files": [
+            {
+              "path": "Libs/SongSuggestCore.NOTICES.md",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "daa466717baf79835afab02eb04c65363d3f82a795999f7df1b1f7188d12ea62"
+              }
+            },
+            {
+              "path": "Libs/SongSuggestCore.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "e96e43916c11272671d6657da203512439f3b7eb8fe3740dd7a86526a6e67d85"
+              }
+            },
+            {
+              "path": "Plugins/SmartSongSuggest.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "2057f0ff7930575d7a151a545c3d83aa16e5595916bf825bebde95932ca65097"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:176",
+            "beatmods:192",
+            "beatmods:22",
+            "beatmods:58",
+            "beatmods:96"
+          ]
+        },
+        {
+          "version": "3.0.0",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/SmartSongSuggest/releases/download/v3/SmartSongSuggest-1.40.8.zip",
+          "fileSizeBytes": 145327,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "fdb72e5eaf03a658215f16e580b501043056815affb4926f201dd4eaec9277d2"
+          },
+          "files": [
+            {
+              "path": "Libs/SongSuggestCore.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "2f65905d36007d53a558a86343401d81f1adbf8b17d40562a3c6e6276dfe6855"
+              }
+            },
+            {
+              "path": "Plugins/SmartSongSuggest.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "776646eb5500cfcf6d999d2c7ba4843a937a007bb0547fcee3b0d8ce9e325cc8"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:176",
+            "beatmods:192",
+            "beatmods:22",
+            "beatmods:58",
+            "beatmods:96"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BSLMyVotes",
+      "name": "BSL My Votes",
+      "summary": "Offline personal vote filters for BetterSongList.",
+      "description": "Offline personal vote filters for BetterSongList.",
+      "author": "BSLMyVotes contributors",
+      "category": "ui",
+      "sourceUrl": "https://github.com/Knoot/BSLMyVotes",
+      "issuesUrl": "https://github.com/Knoot/BSLMyVotes/issues",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/BSLMyVotes/releases/download/1.0/BSLMyVotes-1.40.8.zip",
+          "fileSizeBytes": 6073,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "caa9f1933114ed9a70cfe99082f02d03eb35bf2aeb38a528f2c73d6222209c4e"
+          },
+          "files": [
+            {
+              "path": "Plugins/BSLMyVotes.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "db6803bd251750b419308eddb2adf0cf85df61e2e5695ebea886eadb9f504ec0"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:226",
+            "beatmods:58"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PPPredictor",
+      "name": "PPPredictor",
+      "summary": "",
+      "description": "",
+      "author": "No.1 N[][]b",
+      "category": "leaderboards",
+      "sourceUrl": "https://github.com/Knoot/PPPredictor",
+      "issuesUrl": "https://github.com/Knoot/PPPredictor/issues",
+      "versions": [
+        {
+          "version": "1.4.3",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/PPPredictor/releases/download/1.4.3/PPPredictor-1.40.8.zip",
+          "fileSizeBytes": 199728,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "adf4627fdc8181b752886cfeb15d25b09583a479605c14a82099303a148ec7a7"
+          },
+          "files": [
+            {
+              "path": "Plugins/PPPredictor.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "9137df5f528a362ada787516a47982a59feda210bca6001866efb2f482f81249"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:130",
+            "beatmods:155",
+            "beatmods:192",
+            "beatmods:58",
+            "beatmods:96"
+          ]
+        },
+        {
+          "version": "1.4.2",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/PPPredictor/releases/download/1.4.2/PPPredictor-1.40.8.zip",
+          "fileSizeBytes": 214294,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "a573f9b9341f44c6d50bb6460e04f2739eb73a4990b070658bfe35cf1cb91d2e"
+          },
+          "files": [
+            {
+              "path": "Plugins/PPPredictor.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "8658b795fc714897293ab138c5d824c3df0e442e921178a1a50871c755a8d9dd"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:130",
+            "beatmods:155",
+            "beatmods:192",
+            "beatmods:58",
+            "beatmods:96"
+          ]
+        },
+        {
+          "version": "1.4.1",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/PPPredictor/releases/download/1.4.1/PPPredictor-1.40.8.zip",
+          "fileSizeBytes": 211438,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "9d560cc6f0726292a64bcb146138d759b2944c2bf4fc33bdf37c084b0d07e6c8"
+          },
+          "files": [
+            {
+              "path": "Plugins/PPPredictor.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "9bd6766886ea84502d2dee09919c95998ab352f78fb25978893571f507a51b56"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:130",
+            "beatmods:155",
+            "beatmods:192",
+            "beatmods:58",
+            "beatmods:96"
+          ]
+        },
+        {
+          "version": "1.4.0",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/PPPredictor/releases/download/1.4.0/PPPredictor-1.40.8.zip",
+          "fileSizeBytes": 170734,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "547769b20da2731999ac0d9658b68584758efb9b2c9b753f77aa21f006fa9bcb"
+          },
+          "files": [
+            {
+              "path": "Plugins/PPPredictor.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "d2fdfd22ff5f11edc9ade6df007894857b72e1129122e54eea4b684339f0eabe"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:130",
+            "beatmods:155",
+            "beatmods:192",
+            "beatmods:58",
+            "beatmods:96"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PlayFirst",
+      "name": "PlayFirst",
+      "summary": "Allows for automated elective score submission, including preventing submission of failed NF scores",
+      "description": "Allows for automated elective score submission, including preventing submission of failed NF scores",
+      "author": "Zephyr",
+      "category": "leaderboards",
+      "sourceUrl": "https://github.com/Knoot/PlayFirstSubmitLater",
+      "issuesUrl": "https://github.com/Knoot/PlayFirstSubmitLater/issues",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/PlayFirstSubmitLater/releases/download/v1.0/PlayFirstSubmitLater-1.40.8.zip",
+          "fileSizeBytes": 12477,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "8faaa6ee144d84035fde10e8a08d6c1b9f0dc2d6e3307c654ece818678a74ccd"
+          },
+          "files": [
+            {
+              "path": "Plugins/PlayFirst.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "8c4b2390ae9f813f071391742da7316679f18bb5ef992353d07bef56b25c431e"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:130",
+            "beatmods:22",
+            "beatmods:96"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BSOverlayProxy",
+      "name": "BS Overlay Proxy",
+      "summary": "Provides an allowlisted local HTTP proxy for Beat Saber overlays.",
+      "description": "Provides an allowlisted local HTTP proxy for Beat Saber overlays.",
+      "author": "Knoot",
+      "category": "streamtools",
+      "sourceUrl": "https://github.com/Knoot/BSOverlayProxy",
+      "issuesUrl": "https://github.com/Knoot/BSOverlayProxy/issues",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/BSOverlayProxy/releases/download/v1/BSOverlayProxy-0.1.0-bs1.40.8-5cec417.zip",
+          "fileSizeBytes": 25560,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "bfafe9b8c94ac0baf3a0950b1e46f2d337a197951a3c9fac010725b24975f4b0"
+          },
+          "files": [
+            {
+              "path": "Plugins/BSOverlayProxy.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "7a20804a9eec3eabf0b98f9485fc71e8b1194acab99e99aaa269957cd9f00384"
+              }
+            },
+            {
+              "path": "Plugins/BSOverlayProxy.pdb",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "630937c93b05d55c4d4795202e4eaff0f94b16d4e150ef738d60dac963ae5f4d"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:155",
+            "beatmods:96"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AutoRestart",
+      "name": "Auto Restart",
+      "summary": "Restarts a map when the configured projected score can no longer beat the local high score.",
+      "description": "Restarts a map when the configured projected score can no longer beat the local high score.",
+      "author": "arevu",
+      "category": "practice",
+      "sourceUrl": "https://github.com/Knoot/BS-AutoRestart",
+      "issuesUrl": "https://github.com/Knoot/BS-AutoRestart/issues",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/BS-AutoRestart/releases/download/v1/AutoRestart-1.40.8.zip",
+          "fileSizeBytes": 14651,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "15a45cc8b3a9b6c60fadce444e9a6dced8dabdc4771bd593bae4e42e47daaa0f"
+          },
+          "files": [
+            {
+              "path": "Plugins/AutoRestart.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "fdb4897849d5576126cfaec9a1e5c030a0aebf94a0eebdc7af896584c4605833"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:130",
+            "beatmods:96"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add Knoot's mods to Encore</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; background: #111318; color: #e6e8ee;
+      font: 16px/1.5 system-ui, sans-serif; text-align: center;
+    }
+    main { max-width: 640px; min-width: 0; }
+    a { color: #f08c2e; }
+    .button {
+      display: inline-block; margin: 16px 0; padding: 12px 24px;
+      border-radius: 8px; background: #f08c2e; color: #111318;
+      font-weight: 600; text-decoration: none;
+    }
+    code { font-size: 13px; overflow-wrap: anywhere; color: #a9b0bf; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Knoot's mods</h1>
+    <p>Opening Encore to add the repository…</p>
+    <a class="button" id="open" href="encore://add-source?url=https://raw.githubusercontent.com/Knoot/BS_Mods/main/index.json">Open in Encore</a>
+    <p>Nothing happened? Paste this into your browser's address bar:</p>
+    <p><code>encore://add-source?url=https://raw.githubusercontent.com/Knoot/BS_Mods/main/index.json</code></p>
+    <p>Or add this repository URL in Encore:</p>
+    <p><code>https://raw.githubusercontent.com/Knoot/BS_Mods/main/index.json</code></p>
+    <p><a href="https://encore.scoresaber.com">Get Encore</a> · <a href="https://github.com/Knoot/BS_Mods">All mods</a></p>
+  </main>
+  <script>
+    window.location.href = document.getElementById('open').href;
+  </script>
+</body>
+</html>
