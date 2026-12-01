@@ -16,10 +16,10 @@ encore://add-source?url=https://raw.githubusercontent.com/Knoot/BS_Mods/main/ind
 
 | Mod | Game versions |
 | --- | --- |
-| [BeatInsight](https://github.com/Knoot/BeatInsight) | 1.40.8 |
+| [BeatInsight](https://github.com/Knoot/BeatInsight) | 1.40.8, 1.44.1 |
 | [SmartSongSuggest](https://github.com/Knoot/SmartSongSuggest) | 1.40.8 |
-| [BetterSongList My Votes Filter](https://github.com/Knoot/BSLMyVotes) | 1.40.8 |
-| [PPPredictor](https://github.com/Knoot/PPPredictor) | 1.40.8 |
+| [BetterSongList My Votes Filter](https://github.com/Knoot/BSLMyVotes) | 1.40.8, 1.44.1 |
+| [PPPredictor](https://github.com/Knoot/PPPredictor) | 1.40.8, 1.44.1 |
 | [PlayFirstSubmitLater](https://github.com/Knoot/PlayFirstSubmitLater) | 1.40.8 |
 | [BS Overlay Proxy](https://github.com/Knoot/BSOverlayProxy) | 1.40.8, 1.44.1 |
 | [Auto Restart](https://github.com/Knoot/BS-AutoRestart) | 1.40.8 |
