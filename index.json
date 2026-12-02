@@ -17,6 +17,98 @@
       "issuesUrl": "https://github.com/Knoot/BeatInsight/issues",
       "versions": [
         {
+          "version": "0.4.1",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/BeatInsight/releases/download/0.4.1/BeatInsight-0.4.1-1.40.8.zip",
+          "fileSizeBytes": 225366,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "3d13fdc916c89cf644bc5cc94ac019f38322614ad1f1823cb9de21cb31b04d47"
+          },
+          "files": [
+            {
+              "path": "Libs/BeatInsight.Core.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "35ea5a1a1eab2f0c852e4ada77b3b58ad3986f3fa75cdf8e3de3521b1386d7cc"
+              }
+            },
+            {
+              "path": "Libs/BeatInsight.Formats.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "0e6dad0e42245b4f5767a73b2ebbb4d1d7aab6f89b25e59a9a5b0a2f8f539968"
+              }
+            },
+            {
+              "path": "Libs/BeatInsight.WallAlert.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "be01933cc6a6a0187f0154f5864fa4ea7cf157a43c8d537eaca8013cf2d50107"
+              }
+            },
+            {
+              "path": "Plugins/BeatInsight.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "5334597144841dc234d9d16a094daa89176bab284845366985483416d4fda819"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:96"
+          ]
+        },
+        {
+          "version": "0.4.1",
+          "gameVersions": [
+            "1.44.1"
+          ],
+          "downloadUrl": "https://github.com/Knoot/BeatInsight/releases/download/0.4.1/BeatInsight-0.4.1-1.44.1.zip",
+          "fileSizeBytes": 225719,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "0e36b30627eb8163ed2c0518ba39727b8e2b7df6868ce5aad51cbaef097370e5"
+          },
+          "files": [
+            {
+              "path": "Libs/BeatInsight.Core.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "03a609a8ec0ec82f9c7c6903444073badee5ad5b7c183d4cfcf9fa57a7af95cd"
+              }
+            },
+            {
+              "path": "Libs/BeatInsight.Formats.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "7973b1a202100fccd5ca98608def7f1a29f133b885c6b7e0bee0976d73217682"
+              }
+            },
+            {
+              "path": "Libs/BeatInsight.WallAlert.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "66514eaab5680e660d7ef4d61d633d3146843c86412dd08657fd1a63ca0f72fd"
+              }
+            },
+            {
+              "path": "Plugins/BeatInsight.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "ee382f7a1191a48b72a9d20c100a85d217f1346bb69501dd529ab4f059f87fc0"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:96"
+          ]
+        },
+        {
           "version": "0.4.0",
           "gameVersions": [
             "1.40.8"
@@ -483,11 +575,97 @@
       "name": "SmartSongSuggest",
       "summary": "Can make and update a playlist with ranked song suggestions, based on played and liked songs. Option to ban songs temporary or permanent. Can also make a playlist based on oldest ranked scores.",
       "description": "Can make and update a playlist with ranked song suggestions, based on played and liked songs. Option to ban songs temporary or permanent. Can also make a playlist based on oldest ranked scores.\n\nEncore installs Plugins and Libs only. Bundled UserData datasets are not installed; SmartSongSuggest downloads data on startup. For offline setup, extract UserData from the release ZIP manually.",
-      "author": "HypersonicSharkz & Taoh",
+      "author": "Knoot",
       "category": "leaderboards",
       "sourceUrl": "https://github.com/Knoot/SmartSongSuggest",
       "issuesUrl": "https://github.com/Knoot/SmartSongSuggest/issues",
       "versions": [
+        {
+          "version": "2.4.7",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/SmartSongSuggest/releases/download/2.4.7/SmartSongSuggest-2.4.7-1.40.8.zip",
+          "fileSizeBytes": 6816196,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "02aea31438dcf7c99b9fcefffd7878dff2746325babda7d7be869ec029ba6bbd"
+          },
+          "files": [
+            {
+              "path": "Libs/SongSuggestCore.NOTICES.md",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "a46ea9460982458367c3995ad7ef5e1ed6fd4afa3d46d22e96cbf4b735521db7"
+              }
+            },
+            {
+              "path": "Libs/SongSuggestCore.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "3bdc967e7b613af64bf10fb86858b1dfdc1b1bec974e5f6dfe445df8e19f56e0"
+              }
+            },
+            {
+              "path": "Plugins/SmartSongSuggest.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "6e23cd25ff88aa4d7df67503be7cf003ca87fe88bf6d98046ec338e9c319c570"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:176",
+            "beatmods:192",
+            "beatmods:22",
+            "beatmods:58",
+            "beatmods:96"
+          ]
+        },
+        {
+          "version": "2.4.7",
+          "gameVersions": [
+            "1.44.1"
+          ],
+          "downloadUrl": "https://github.com/Knoot/SmartSongSuggest/releases/download/2.4.7/SmartSongSuggest-2.4.7-1.44.1.zip",
+          "fileSizeBytes": 6816191,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "154fc76980df3adf66f4d12238cac5b1fe3b11594cd9a6bb134af2ff3d0c6587"
+          },
+          "files": [
+            {
+              "path": "Libs/SongSuggestCore.NOTICES.md",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "a46ea9460982458367c3995ad7ef5e1ed6fd4afa3d46d22e96cbf4b735521db7"
+              }
+            },
+            {
+              "path": "Libs/SongSuggestCore.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "3bdc967e7b613af64bf10fb86858b1dfdc1b1bec974e5f6dfe445df8e19f56e0"
+              }
+            },
+            {
+              "path": "Plugins/SmartSongSuggest.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "bb00e44efbf22c5be33f77c2fbbbd47c8d53891a61d2b31247b33364b29445d4"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:176",
+            "beatmods:192",
+            "beatmods:22",
+            "beatmods:58",
+            "beatmods:96"
+          ]
+        },
         {
           "version": "5.2.0",
           "gameVersions": [
@@ -772,6 +950,64 @@
       "sourceUrl": "https://github.com/Knoot/PPPredictor",
       "issuesUrl": "https://github.com/Knoot/PPPredictor/issues",
       "versions": [
+        {
+          "version": "1.4.5",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/PPPredictor/releases/download/1.4.5/PPPredictor-1.4.5-1.40.8.zip",
+          "fileSizeBytes": 204776,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "9ed609cd1b1445d5432478f6a66309cc55f6e99abde407e2eee6fa25c76cc711"
+          },
+          "files": [
+            {
+              "path": "Plugins/PPPredictor.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "7c0a134a9bb8f7eb704201ed70685104d4d75c886e29deb4cb1a5464e32e4054"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:130",
+            "beatmods:155",
+            "beatmods:192",
+            "beatmods:58",
+            "beatmods:96"
+          ]
+        },
+        {
+          "version": "1.4.5",
+          "gameVersions": [
+            "1.44.1"
+          ],
+          "downloadUrl": "https://github.com/Knoot/PPPredictor/releases/download/1.4.5/PPPredictor-1.4.5-1.44.1.zip",
+          "fileSizeBytes": 204764,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "540cf46cf8282921faa9d532e8fcda6298d037afaaf0b1d610e2bec0f98a83e8"
+          },
+          "files": [
+            {
+              "path": "Plugins/PPPredictor.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "e594d2671da10b4ecc7846894be3b88d539d275661c0b4df7a495c044f551d1b"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:130",
+            "beatmods:155",
+            "beatmods:192",
+            "beatmods:58",
+            "beatmods:96"
+          ]
+        },
         {
           "version": "1.4.4",
           "gameVersions": [
@@ -1117,6 +1353,60 @@
       "sourceUrl": "https://github.com/Knoot/BeatOrbit",
       "issuesUrl": "https://github.com/Knoot/BeatOrbit/issues",
       "versions": [
+        {
+          "version": "0.10.8",
+          "gameVersions": [
+            "1.40.8"
+          ],
+          "downloadUrl": "https://github.com/Knoot/BeatOrbit/releases/download/0.10.8/BeatOrbit-0.10.8-1.40.8.zip",
+          "fileSizeBytes": 24860,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "6e691a82794165f69a9c3345a2506eae931526941a3fa197f55151295e171176"
+          },
+          "files": [
+            {
+              "path": "Plugins/BeatOrbit.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "5e498675731da3f5ea5653d07fcd6f2149fa77d6128b1c4195dc6ab10ca8d3cc"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:130",
+            "beatmods:37",
+            "beatmods:96"
+          ]
+        },
+        {
+          "version": "0.10.8",
+          "gameVersions": [
+            "1.44.1"
+          ],
+          "downloadUrl": "https://github.com/Knoot/BeatOrbit/releases/download/0.10.8/BeatOrbit-0.10.8-1.44.1.zip",
+          "fileSizeBytes": 24888,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "b182f3d696332d6b791f50679ab5ae98fe1053a39eddf383c63d980199c06151"
+          },
+          "files": [
+            {
+              "path": "Plugins/BeatOrbit.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "2a48b3ee8e299d43b06aa02250d9908c24d500d0313da38d47cc6b14327a09a0"
+              }
+            }
+          ],
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:130",
+            "beatmods:37",
+            "beatmods:96"
+          ]
+        },
         {
           "version": "0.10.0",
           "gameVersions": [
