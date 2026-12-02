@@ -8,7 +8,7 @@ from unittest.mock import patch
 from pathlib import Path
 import zipfile
 
-from scripts.generate_index import asset_game_version, embedded_manifest, inspect_zip, main, release_version, resolve_dependencies, sha256
+from scripts.generate_index import asset_game_version, embedded_manifest, generate, inspect_zip, main, release_version, resolve_dependencies, sha256
 
 
 def assembly(manifest):
@@ -55,14 +55,45 @@ class GeneratorTests(unittest.TestCase):
                     main()
             self.assertEqual(output.read_text(encoding='utf-8'), 'previous good index')
 
-    def test_stale_manifests_use_release_tag_and_asset_game(self):
-        self.assertEqual(release_version('v5.2', MANIFEST), '5.2.0')
-        self.assertEqual(release_version('0.2.0', MANIFEST), '0.2.0')
+    def test_mod_version_uses_manifest_and_game_version_uses_asset_name(self):
+        self.assertEqual(release_version('v5.2', MANIFEST), '1.2.3')
+        self.assertEqual(release_version('0.2.0', MANIFEST), '1.2.3')
         self.assertEqual(release_version('nightly', MANIFEST), '1.2.3')
         stale = {**MANIFEST, 'gameVersion': '1.38.0'}
         self.assertEqual(asset_game_version('SmartSongSuggest-1.40.8.zip', stale), '1.40.8')
         self.assertEqual(asset_game_version('Proxy-0.1.0-bs1.40.8-abcdef.zip', stale), '1.40.8')
         self.assertEqual(asset_game_version('Release.zip', stale), '1.38.0')
+
+    def test_release_numbering_does_not_override_mod_version(self):
+        # Reproduce SmartSongSuggest's legacy release tags and duplicate mod versions.
+        releases = []
+        payloads = {}
+        for tag, version, games in (
+            ('2.4.7', '2.4.7', ('1.40.8', '1.44.1')),
+            ('v5.2', '2.3.1', ('1.40.8',)),
+            ('v5.1', '2.3.0', ('1.40.8',)),
+            ('v5', '2.2.0', ('1.40.8',)),
+            ('v4', '2.2.0', ('1.40.8',)),
+            ('v3', '2.1.1', ('1.40.8',)),
+        ):
+            assets = []
+            for game in games:
+                name = f'Example-{game}.zip'
+                url = f'https://github.com/owner/example/releases/download/{tag}/{name}'
+                manifest = {**MANIFEST, 'version': version, 'gameVersion': '1.38.0', 'dependsOn': {}}
+                payloads[url] = archive([('Plugins/Example.dll', assembly(manifest))])
+                assets.append({'name': name, 'browser_download_url': url})
+            releases.append({'tag_name': tag, 'assets': assets})
+        config = {'repository': {'id': 'example'}, 'mods': [{'repo': 'owner/example'}]}
+        with patch('scripts.generate_index.releases', return_value=iter(releases)), \
+             patch('scripts.generate_index.download_asset', side_effect=lambda asset, cache: payloads[asset['browser_download_url']]), \
+             patch('builtins.print'):
+            versions = generate(config, Path('unused'))['packages'][0]['versions']
+        self.assertEqual([(v['version'], v['gameVersions'][0]) for v in versions], [
+            ('2.4.7', '1.40.8'), ('2.4.7', '1.44.1'), ('2.3.1', '1.40.8'),
+            ('2.3.0', '1.40.8'), ('2.2.0', '1.40.8'), ('2.1.1', '1.40.8'),
+        ])
+        self.assertIn('/v5/', next(v['downloadUrl'] for v in versions if v['version'] == '2.2.0'))
 
     def test_embedded_manifest_and_installed_hashes(self):
         dll = assembly(MANIFEST)

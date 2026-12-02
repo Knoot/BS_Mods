@@ -182,8 +182,9 @@ def compact(name: str) -> str:
 
 
 def release_version(tag: str, manifest: dict) -> str:
-    match = re.fullmatch(r"v?\.?([0-9]+)(?:\.([0-9]+))?(?:\.([0-9]+))?", tag)
-    return ".".join(part or "0" for part in match.groups()) if match else manifest["version"]
+    # Release tags may use independent numbering. Encore compares mod versions,
+    # so the version declared by the packaged mod is authoritative.
+    return manifest["version"]
 
 
 def asset_game_version(name: str, manifest: dict) -> str:
