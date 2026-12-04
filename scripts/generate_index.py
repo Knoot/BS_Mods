@@ -210,8 +210,14 @@ def resolve_dependencies(manifest: dict, packages: dict, config: dict, catalogs:
             catalogs[game] = fetch_json("https://beatmods.com/api/v3/mods?" + query)
         alias = config.get("dependencyAliases", {}).get(dependency, dependency)
         def matching_projects(entries):
-            return {entry["project"]["id"] for entry in entries
-                    if compact(entry["project"]["name"]) in (compact(dependency), compact(alias))}
+            # Prefer the manifest ID over a legacy alias; do not merge distinct projects.
+            for name, normalize in ((dependency, str.casefold), (alias, str.casefold),
+                                    (dependency, compact), (alias, compact)):
+                matches = {entry["project"]["id"] for entry in entries
+                           if normalize(entry["project"]["name"]) == normalize(name)}
+                if matches:
+                    return matches
+            return set()
 
         matches = matching_projects(catalogs[game])
         if not matches:
@@ -222,8 +228,8 @@ def resolve_dependencies(manifest: dict, packages: dict, config: dict, catalogs:
             matches = matching_projects(catalogs["__all__"])
             if len(matches) == 1:
                 print(f"WARNING: {manifest['id']}: dependency {dependency!r} resolved to beatmods:{next(iter(matches))} "
-                      f"from the general catalog, but is not listed for BS {game}; "
-                      "Encore may be unable to install this dependency for that game version.", flush=True)
+                      f"from the general catalog, but is not listed for BS {game} in the filtered response. "
+                      "This does not confirm whether a compatible release exists.", flush=True)
         if not matches:
             # Encore treats unprefixed IDs as dependencies within this repository.
             # Keep the requirement so its install planner can flag missing-dependency.

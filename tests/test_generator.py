@@ -185,6 +185,15 @@ class GeneratorTests(unittest.TestCase):
         with patch('builtins.print'):
             self.assertEqual(resolve_dependencies(manifest, {}, {'dependencyAliases': {'BeatSaberMarkupLanguage': 'BSML'}}, catalogs), ['beatmods:96'])
 
+    def test_manifest_name_takes_priority_over_legacy_alias(self):
+        manifest = {**MANIFEST, 'dependsOn': {'BeatSaberMarkupLanguage': '^1.14.1'}}
+        config = {'dependencyAliases': {'BeatSaberMarkupLanguage': 'BSML'}}
+        entries = [{'project': {'id': 86, 'name': 'BSML'}},
+                   {'project': {'id': 96, 'name': 'BeatSaberMarkupLanguage'}}]
+        for catalogs in ({'1.40.8': entries}, {'1.40.8': [], '__all__': entries}):
+            with self.subTest(catalogs=catalogs), patch('builtins.print'):
+                self.assertEqual(resolve_dependencies(manifest, {}, config, catalogs), ['beatmods:96'])
+
     def test_two_mods_require_explicit_selection(self):
         other = {**MANIFEST, 'id': 'Other'}
         data = archive([('Plugins/Example.dll', assembly(MANIFEST)), ('Plugins/Other.dll', assembly(other))])
